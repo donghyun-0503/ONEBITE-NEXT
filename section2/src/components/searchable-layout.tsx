@@ -6,7 +6,7 @@ export default function SearchableLayout({ children }: { children: ReactNode }) 
   const [search, setSearch] = useState("");
   const router = useRouter();
 
-  const q = router.query.q as string;
+  const q = typeof router.query.q === "string" ? router.query.q : "";
 
   useEffect(() => {
     setSearch(q || "");
@@ -17,12 +17,13 @@ export default function SearchableLayout({ children }: { children: ReactNode }) 
   };
 
   const onSubmit = () => {
-    if (!search || q === search) return;
-    router.push(`/search?q=${search}`);
+    const keyword = search.trim();
+    if (!keyword) return;
+    router.push({ pathname: "/search", query: { q: keyword } });
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
       onSubmit();
     }
   };
