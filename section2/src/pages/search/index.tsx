@@ -1,23 +1,24 @@
-import { useRouter } from "next/router";
 import { ReactNode } from "react";
 import SearchableLayout from "@/components/searchable-layout";
-import books from "@/mock/books.json";
 import BookItem from "@/components/book-item";
+import { GetServerSidePropsContext, InferGetServerSidePropsType } from "next";
+import fetchBooks from "@/lib/fetch-books";
 
-export default function Page() {
-  const router = useRouter();
-  const q = router.query.q;
-  const keyword = (typeof q === "string" ? q : "").trim().toLowerCase();
-  const filteredBooks = books.filter(book =>
-    `${book.title} ${book.subTitle} ${book.author}`.toLowerCase().includes(keyword)
-  );
+export const getServerSideProps = async (context: GetServerSidePropsContext) => {
+  const q = context.query.q;
+  const books = await fetchBooks(q as string);
 
+  return {
+    props: { books },
+  };
+};
+
+export default function Page({ books }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   return (
     <div>
-      {filteredBooks.map(book => (
+      {books.map(book => (
         <BookItem key={book.id} {...book} />
       ))}
-      {filteredBooks.length === 0 && <p>검색 결과가 없습니다.</p>}
     </div>
   );
 }
