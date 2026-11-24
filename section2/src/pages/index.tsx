@@ -16,7 +16,6 @@ export const getStaticProps = async () => {
       allBooks,
       recoBooks,
     },
-    revalidate: 3, // 인덱스 페이지를 3초 주기로 재설정
   };
 };
 
