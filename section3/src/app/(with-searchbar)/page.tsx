@@ -1,6 +1,6 @@
 import styles from "../page.module.css";
-import ClientComponents from "./client-components";
-import ServerComponents from "@/app/(with-searchbar)/server-components";
+import ClientComponents from "../../components/client-components";
+import ServerComponents from "@/components/server-components";
 
 export default function Home() {
   return (
