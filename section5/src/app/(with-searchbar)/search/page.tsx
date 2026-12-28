@@ -6,7 +6,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   if (!q) return <div>검색어를 입력해주세요</div>;
 
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_SERVER_URL}/book/search?q=${encodeURIComponent(q)}`
+    `${process.env.NEXT_PUBLIC_API_SERVER_URL}/book/search?q=${encodeURIComponent(q)}`,
+    { cache: "force-cache" }
   );
 
   if (!response.ok) {
