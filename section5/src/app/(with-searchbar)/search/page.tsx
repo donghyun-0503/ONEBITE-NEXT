@@ -1,6 +1,8 @@
 import BookItem from "@/components/book-item";
 import { BookData } from "@/types";
 
+// export const dynamic = "error";
+
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;
   if (!q) return <div>검색어를 입력해주세요</div>;
