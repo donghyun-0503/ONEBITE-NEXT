@@ -2,6 +2,7 @@ import BookItem from "@/components/book-item";
 import { BookData } from "@/types";
 import { delay } from "@/util/delay";
 import { Suspense } from "react";
+import BookListSkeleton from "@/components/skeleton/book-list-skeleton";
 
 async function SearchResult({ q }: { q: string }) {
   await delay(1500);
@@ -29,7 +30,7 @@ async function SearchResult({ q }: { q: string }) {
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
   return (
-    <Suspense key={q} fallback={<div>Loading ...</div>}>
+    <Suspense key={q} fallback={<BookListSkeleton count={3} />}>
       <SearchResult q={q} />
     </Suspense>
   );
