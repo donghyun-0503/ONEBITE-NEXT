@@ -22,12 +22,12 @@ export async function deleteReviewAction(_: any, formData: FormData) {
       throw new Error(response.statusText);
     }
 
+    updateTag(`review-${bookId}`);
+
     return {
       status: true,
       error: "",
     };
-
-    updateTag(`review-${bookId}`);
   } catch (error) {
     return {
       status: false,
